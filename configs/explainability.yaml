@@ -1,0 +1,63 @@
+# Explainability and attribution settings
+
+explainability:
+  primary_method: gradcam
+  methods:
+    - gradcam
+    - shap
+    - lime
+
+shap:
+  enabled: true
+  batch_size: 8
+  background_size: 8
+  nsamples: 50
+  max_samples_per_group: 32
+  save_heatmaps: true
+  save_numpy: true
+  save_raw_values: true
+  output_dir: shap
+
+lime:
+  enabled: true
+  batch_size: 8
+  num_samples: 500
+  max_samples_per_group: 32
+  top_labels: 1
+  num_features: 10
+  positive_only: false
+  hide_rest: false
+  n_segments: 50
+  compactness: 10.0
+  sigma: 1.0
+  save_superpixels: true
+  save_overlays: true
+  output_dir: lime
+
+gradcam:
+  enabled: true
+  top_percentile: 0.30
+  batch_size: 16
+  output_dir: gradcam
+  save_heatmaps: true
+  save_overlays: true
+  save_raw_tensors: true
+
+attribution_metrics:
+  top_percentile: 0.30
+  fbar_threshold: 1.5
+  threshold_percentiles: [90, 95, 99]
+
+attention_consistency:
+  match_on: label
+  sensitive_attribute: race
+
+decision_rules:
+  tau_iou_disparity: 0.15
+  tau_fbar: 1.5
+  tau_ac: 0.7
+
+visualization:
+  cmap: jet
+  alpha: 0.5
+  save_dir: figures

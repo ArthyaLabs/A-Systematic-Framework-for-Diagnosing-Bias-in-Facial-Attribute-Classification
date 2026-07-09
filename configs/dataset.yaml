@@ -1,0 +1,70 @@
+# Dataset paths, splits, and task definition
+
+seed: 42
+device: auto
+
+data:
+  active_dataset: fairface
+  image_size: 224
+  batch_size: 32
+  num_workers: 0
+
+preprocessing:
+  rgb: true
+  remove_alpha: true
+  resize: [224, 224]
+  imagenet_normalization:
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+
+augmentation:
+  horizontal_flip_prob: 0.5
+  color_jitter:
+    brightness: 0.2
+    contrast: 0.2
+    saturation: 0.1
+    hue: 0.05
+
+datasets:
+  processed_dir: data/processed
+  masks_dir: data/masks
+  mask_visualizations_dir: data/mask_visualizations
+  mask_metadata_dir: data/mask_metadata
+
+  fairface:
+    enabled: true
+    image_root: data/fairface/images
+    image_subdir: null
+    label_csvs:
+      - data/fairface/labels/train.csv
+      - data/fairface/labels/val.csv
+    metadata_csv: data/processed/fairface_metadata.csv
+    generate_masks: true
+    stratify_on: [race, gender]
+    split:
+      train: 0.70
+      val: 0.15
+      test: 0.15
+
+  celeba:
+    enabled: true
+    image_root: data/celeba/img_align_celeba
+    attr_txt: data/celeba/list_attr_celeba.txt
+    partition_csv: data/celeba/list_eval_partition.txt
+    metadata_csv: data/processed/celeba_metadata.csv
+    use_official_split: true
+    generate_masks: true
+    stratify_on: [race, gender]
+    split:
+      train: 0.70
+      val: 0.15
+      test: 0.15
+
+task:
+  label_column: label
+  target: gender
+  positive_class: 1
+
+cross_dataset:
+  train_dataset: fairface
+  eval_datasets: [fairface, celeba]

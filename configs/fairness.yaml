@@ -1,0 +1,21 @@
+# Fairness evaluation settings
+
+fairness:
+  sensitive_attributes:
+    - race
+  positive_class: 1
+  metrics:
+    - DPG
+    - EOG
+    - APG
+
+subgroup:
+  min_group_size: 5
+
+classification:
+  average: binary
+
+reporting:
+  output_dir: outputs
+  save_predictions: true
+  save_confusion: true

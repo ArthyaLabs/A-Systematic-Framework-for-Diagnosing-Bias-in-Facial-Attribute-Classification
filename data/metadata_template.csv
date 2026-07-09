@@ -1,0 +1,2 @@
+sample_id,filename,split,gender,race,label,mask_path
+000001,train/face_000001.jpg,train,0,0,0,data/masks/fairface/000001.npy

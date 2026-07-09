@@ -1,0 +1,1 @@
+image -> training -> predictions -> fairness metrics + GradCAM -> quantitative analysis -> bias report
