@@ -2,7 +2,26 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
-outputs/
-*.pt
 .DS_Store
+
+# Generated outputs and experiment artifacts
+outputs/
+runs/
+experiments/*/
+!experiments/.gitkeep
+figures/**
+!figures/.gitkeep
+!figures/paper_figures.py
+notebooks/**
+!notebooks/.gitkeep
+
+# Model checkpoints and local data caches
+*.pt
+*.pth
 data/images/
+data/fairface/
+data/celeba/
+data/processed/
+data/masks/
+data/mask_visualizations/
+data/mask_metadata/
